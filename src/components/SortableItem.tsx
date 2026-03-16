@@ -13,9 +13,7 @@ interface SortableItemProps {
 
 export const SortableItem: React.FC<SortableItemProps> = ({
   item,
-  onEnterFolder,
-  onDelete,
-  t
+  onEnterFolder
 }) => {
   const {
     attributes,

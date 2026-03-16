@@ -1,7 +1,8 @@
 import React from 'react'
 import { Folder, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-
+import type { DraggableAttributes } from '@dnd-kit/core'
+import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
 export interface SiteItemProps {
   // Data
   id?: string
@@ -20,8 +21,8 @@ export interface SiteItemProps {
   // DnD
   dndRef?: (node: HTMLElement | null) => void
   dndStyle?: React.CSSProperties
-  dndAttributes?: any
-  dndListeners?: any
+  dndAttributes?: DraggableAttributes
+  dndListeners?: SyntheticListenerMap
 
   // Styling
   className?: string

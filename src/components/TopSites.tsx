@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Plus, X } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { getFaviconUrl } from '@/lib/helpers'
 import { LinkItem } from '@/lib/types'
 import { useTranslation } from 'react-i18next'
