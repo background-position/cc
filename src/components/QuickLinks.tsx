@@ -33,7 +33,6 @@ const QuickLinks: React.FC<QuickLinksProps> = ({ rows = 4 }) => {
   // Pagination Hook
   const ITEMS_PER_ROW = 5
   const ITEMS_PER_PAGE = rows * ITEMS_PER_ROW
-
   const {
     currentPage,
     setCurrentPage,

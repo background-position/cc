@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { QuickLinkItem, FolderItem } from '@/lib/types'
 
 export const useQuickLinksNavigation = (rootItems: QuickLinkItem[]) => {
@@ -16,7 +16,7 @@ export const useQuickLinksNavigation = (rootItems: QuickLinkItem[]) => {
         const foundFolder = tempItems.find(
           (i) => i.id === folderId && i.type === 'folder'
         ) as FolderItem | undefined
-        
+
         if (foundFolder) {
           folder = foundFolder
           tempItems = foundFolder.children

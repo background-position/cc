@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import Header from '@/components/Header'
+import CurrentTime from '@/components/currentTime'
 import SearchBar from '@/components/SearchBar'
 import QuickLinks from '@/components/QuickLinks'
 import TopSites from '@/components/TopSites'
@@ -7,17 +8,9 @@ import Footer from '@/components/Footer'
 import { useSettingsStore } from '@/store/useSettingsStore'
 
 const NewTab: React.FC = () => {
-  const [time, setTime] = useState(new Date())
   const { backgroundUrl } = useSettingsStore()
-
   // Use the stored background URL or fallback to default
   const bgUrl = backgroundUrl || '/bg.jpg'
-
-  useEffect(() => {
-    // Timer for clock // 时钟计时器
-    const timer = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   return (
     <div
@@ -38,31 +31,14 @@ const NewTab: React.FC = () => {
       )}
       <div className="relative z-10 flex flex-col min-h-screen w-full">
         <Header />
-
         <main className="flex-1 flex flex-col items-center p-8 w-full max-w-5xl mx-auto mt-8">
-          <div className="text-center mb-12">
-            <h1 className="text-8xl font-light text-white mb-4 drop-shadow-lg tracking-tight tabular-nums">
-              {time.toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit'
-              })}
-            </h1>
-            <p className="text-2xl text-white/90 font-light drop-shadow-md mb-2">
-              {time.toLocaleDateString([], {
-                weekday: 'long',
-                month: 'long',
-                day: 'numeric'
-              })}
-            </p>
-          </div>
-
+          <CurrentTime />
           <div className="w-full max-w-2xl space-y-8">
             <SearchBar />
             <TopSites />
             <QuickLinks />
           </div>
         </main>
-
         <Footer />
       </div>
     </div>
